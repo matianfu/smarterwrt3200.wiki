@@ -69,4 +69,24 @@ config_methods=virtual_push_button
 driver_param=use_multi_chan_concurrent=1 use_p2p_group_interface=1
 ```
 
+The first part of this file is for connecting to AP. You may need to change some content for it to work. There are three network configuration. The first one is for open WEP network, that is, without password protection. The second and the third one, are for my office and home WiFi respectively. You need to change the ssid and psk to your own one.
+
+To generate the psk, use wpa_passphrase command, such as:
+
+```
+ma@ma-aspire:~/etc$ wpa_passphrase UnwiredGrain 6GeKongGe
+network={
+	ssid="UnwiredGrain"
+	#psk="6GeKongGe"
+	psk=0c7f753c261ccb9abe28d5bc226c2611cfeec330fd39bfe5b6340541d4784474
+}
+```
+
+`wpa_passphrase` accepts exactly two arguments. The first one is the ssid name and the second one is password you usually input when setting up WiFi connection. wpa_supplicant.conf does NOT store the original password, but calculated psk instead.
+
+The bottom half of this file is for p2p connection. device name and device type must be set. Empty device name may crash the p2p demo from TI.
+
+I have tried many combinations of configuration method, and will probably document it elsewhere. For briefness, virtual_push_button is enough for CC3200. It will use pbc if available.
+
+
 
