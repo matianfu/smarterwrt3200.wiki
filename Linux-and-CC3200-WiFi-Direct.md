@@ -1,0 +1,72 @@
+I use Ubuntu 15.10.
+
+# First things first
+
+Ubuntu use Network-Manager to manage network connections. There is something incompatible. 
+
+```
+sudo /etc/init.d/network-manager stop
+```
+
+# Create wpa_supplicant.conf file
+
+According to many online documents, two wpa_supplicant.conf files should be created. One is usually named as wpa_supplicant.conf, and the other p2p_supplicant.conf. This is convention. You can name them arbitrarily.
+
+But in my Ubuntu box, this method is problematic. I did NOT figure it out but I found a workaround solution. 
+
+You have two choices:
+
+A: create only the p2p_supplicant.conf file and start wpa_supplicant with this configuration. Only p2p will work. Ubuntu won't connect to you WiFi AP, since there is no corresponding configuration.
+
+B: create one conf file with both AP configuration and p2p configuration inside. Then it is highly likely that you Ubuntu box will connect to AP and cc3200 (p2) simultaneously. But not always. Sometimes, wpa_supplicant complains no available channel for p2p connection.
+
+I preferred to use the second method. If 'no available channel' occurs, I simply disconnect AP by issuing `disconnect` command in wpa_cli command line interface. After all, we want to use internet connection throught WiFi when we are debugging the program.
+
+A better way will be using Ethernet for internet connection for your Ubuntu box, if it is available.
+
+In my computer, I created the wpa_p2p_supplicant.conf file in `~/etc/` folder. You can place this file anywhere.
+
+```
+ma@ma-aspire:~/etc$ cat wpa_p2p_supplicant.conf 
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=0
+
+eapol_version=2
+ap_scan=1
+fast_reauth=1
+country=CN
+
+network={
+    ssid=""
+    key_mgmt=NONE
+    priority=1
+}
+
+network={
+    ssid="UnwiredGrain"
+    scan_ssid=1
+    #psk="3211238976"
+    psk=69ead72ac05bca5c574e9c560e6b870063f0af36d44e813b6a06171802dbf8c7
+    priority=5
+}
+
+network={
+    ssid="macwontconnectme5g"
+    scan_ssid=1
+    #psk="6GeKongGe"
+    psk=4051715338b9d4bc58b74f33d30ca973513388993ce37aab05f9eb5e2be1f2b7
+    priority=6
+}
+
+device_name=AcerUbuntuPC
+device_type=1-0050F204-1
+# config_methods=virtual_push_button physical_display keypad
+config_methods=virtual_push_button
+# config_methods=keypad
+# config_methods=virtual_display
+# config_methods=label
+
+driver_param=use_multi_chan_concurrent=1 use_p2p_group_interface=1
+```
+
+
