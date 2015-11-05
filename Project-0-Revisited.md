@@ -115,8 +115,16 @@ http://processors.wiki.ti.com/index.php/How_is_SYS/BIOS_related_to_XDCtools_and_
 
 In short, SYS/BIOS and UIA are distributed as RTSC packages. They are deployed in your development environment by XDCTools. XDCTools also provides some critical APIs to SYS/BIOS. XDCTools also generates compiler options and linker files for the compiler when building your own applications.
 
-This is exactly what ti_rtos_config does. It generates a compiler.opt file and a linker.cmd file used when building projects using ti-rtos.
+This is exactly what ti_rtos_config does. It configures how os components by used in the final image and  generates compiler.opt and linker.cmd files used when building projects using ti-rtos.
 
+Using TI-RTOS in CC3200 project is not too hard, you only need to 
 
+* add dependency to project 
+* build oslib project with TI-RTOS targets
+* put ti_rtos.a to lib path
+
+as described in detail in http://processors.wiki.ti.com/index.php/CC32xx_TI-RTOS
+
+There is some complexity in XDCTools and RTSC. If you want to develop modules for TI-RTOS, you need to dive into it.
 
 
