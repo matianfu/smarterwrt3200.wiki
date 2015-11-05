@@ -42,3 +42,31 @@ The compilation sequence is:
 
 Change Compiler version to the latest in your CCS installation, for me, it's `TI v5.2.2` instead of `TI v5.1.6`.
 
+`project properties -> General -> RTSC (tab)`
+
+Change XDCTools version to the latest.
+
+In `Products and Repositories -> TI-RTOS for SimpleLink Wireless MCUs`, check the one with the latest version. The originally selected version is displayed as `2.1.0.03 [2.13.1.09]`, which means in project settings, this is set to `2.1.0.03` but the installed latest version for TI-RTOS is `2.13.1.09`. CCS will use the latest version instead.
+
+In `Products and Repositoreis -> Other Repositories`, there are two important external repository paths. These two paths are usually wrong since they hard-coded the package version in path names.
+
+They are TI-RTOS's bios and uia (Unified Instrumentation Architecture) packages respectively. For further understanding the architecture of TI-RTOS, visit:
+
+http://processors.wiki.ti.com/index.php/TI-RTOS
+
+TI-RTOS packages are not located in SDK folder. It depends where you installed the TI-ROTS packages. The installation is performed when you install TI-RTOS plug-in in TI's App Center inside CCS.
+
+For me, they are located at `C:\ti\tirtos_simplelink_2_13_01_09`. The version number in path name may be different for you. Navigating into this folder you will find the `products` sub-folder there.
+
+Select the paths in the list and press `edit` button, change the path names with the correct version number. For me they are:
+
+* `C:\ti\tirtos_simplelink_2_13_01_09\products\bios_6_42_00_08\packages`
+* `C:\ti\tirtos_simplelink_2_13_01_09\products\uia_2_00_02_39\packages`
+
+Using absolute path names works. If you prefer to preserve the original format, which using relative path to environment variable, they should be:
+
+* `${COM_TI_RTSC_TIRTOSSIMPLELINK_INSTALL_DIR}/products/bios_6_42_00_08/packages`
+* `${COM_TI_RTSC_TIRTOSSIMPLELINK_INSTALL_DIR}/products/uia_2_00_02_39/packages`
+
+Now press OK to update the project settings. If you open it again, you will found all entries mentioned above looks fine now. There are no blue circled `i` or yellow triangle `!` on this entry's icons.
+
