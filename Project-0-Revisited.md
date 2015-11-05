@@ -99,5 +99,24 @@ Build the project cleanly.
 
 Now, all prerequisite projects are built.
 
+## ti_rtos_config project output
 
+This project does NOT generate binaries (libs). It merely generate a compiler option file and a, which will be concatenated to the compile command line for the project that depends on ti_rtos.
+
+This 
+
+```
+--endian=little -mv7M4 --float_support=vfplib --abi=eabi 
+-I"C:/ti/ccsv6/ccs_base" 
+-I"C:/ti/tirtos_simplelink_2_13_01_09/packages" 
+-I"C:/ti/tirtos_simplelink_2_13_01_09/products/bios_6_42_00_08/packages" 
+-I"C:/ti/tirtos_simplelink_2_13_01_09/products/uia_2_00_02_39/packages" 
+-I"C:/ti/xdctools_3_31_01_33_core/packages" 
+-I"C:/ti/CC3200SDK_1.1.0/cc3200-sdk/ti_rtos/ti_rtos_config/ccs/Default/configPkg/.." 
+-IC:/ti/ccsv6/tools/compiler/ti-cgt-arm_5.2.2/include/rts 
+-IC:/ti/ccsv6/tools/compiler/ti-cgt-arm_5.2.2/include  
+-Dxdc_target_types__="ti/targets/arm/elf/std.h" 
+-Dxdc_target_name__=M4 
+-Dxdc_cfg__xheader__="\"C:/ti/CC3200SDK_1.1.0/cc3200-sdk/ti_rtos/ti_rtos_config/ccs/Default/configPkg/package/cfg/app_pem4.h\""
+```
 
