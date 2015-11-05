@@ -127,4 +127,12 @@ as described in detail in http://processors.wiki.ti.com/index.php/CC32xx_TI-RTOS
 
 There is some complexity in XDCTools and RTSC. If you want to develop modules for TI-RTOS, you need to dive into it.
 
+## Foundation SDK
 
+In programmer's guide (swru369b.pdf), Figure 2, CC3200 Software Components provides an overview of the SDK software structure.
+
+Network Processor handles most WLAN and Networking related tasks. Only peripheral drivers (driverlib), rtos (if any), and simplelink (adapter layer) are running on the 80MHz Cortex M4.
+
+So driverlib and oslib are always required if you are using the SDK. rtos is optional. TI provides an abstract layer to encapsulate different rtos, so it won't be painful if your apps switch from one rtos to another.
+
+ 
