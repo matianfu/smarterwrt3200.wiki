@@ -81,7 +81,23 @@ Build this project. The build should be successful and `clean`. By `clean` we me
 
 Now build the `ti_rtos_config` project. The build should be successful and clean.
 
+## config and build driverlib
 
+Correct the `Compiler version` as before, then build this project cleanly.
+
+## config and build oslib
+
+For some version of SDK, oslib target is set to free rtos rather than ti rtos by default. This should be changed if you are working on a project required ti rtos.
+
+`Properties -> General -> Configuration`, press `Manage Configurations` button, select `ti_rtos` and click on `Set Active` button, press `OK` to close the dialog.
+
+Also, don't forget to change the `Compiler version` to latest version installed.
+
+Build the project cleanly.
+
+# The Dependencies
+
+Now, all prerequisite projects are built.
 
 
 
