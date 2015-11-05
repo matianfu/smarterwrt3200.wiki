@@ -10,3 +10,10 @@ And the video is also uploaded to youtube:
 
 https://www.youtube.com/watch?v=xbh9I8waq5g
 
+Why revisit this tutorial? A few reasons. 
+
+First, the tutorial used an old version of CCS. After importing the project files, there are a few trivial glitches need to be cleaned. 
+
+Second, Eclipse (CCS) is not very friendly with git. There are some knowledge about the folder and file locations you should know, otherwise you may be frustrated sometimes. 
+
+Third, TI organized the SDK and project folders in a complex way, some sort of over-design. For TI this is reasonable since it has so many chips and platforms. It's better to organize the code in a sophisticated way to maximize the code reuse and make them all maintainable. But this puts extra burden to developers focusing on single platform. Many files required and used in single project, are distributed in different folders and other project, so it is necessary to illustrate the dependency clearly and find an appropriate way to manage them in version control system.
