@@ -1,4 +1,4 @@
-Project 0 is the TI's first example tutorial.
+Project 0 is the TI's getting-started-tutorial.
 
 It is literally described in document `swru376c.pdf`; the last character `c` in the file name is version number from TI's file naming convention. So it may be changed to `d`, `e`, etc in the future. This document is titled as `CC3200 SimpleLink Wi-Fi and IoT Solution With MCU LaunchPad Getting Started Guide - User's Guide`
 
@@ -97,26 +97,26 @@ Build the project cleanly.
 
 # The Dependencies
 
-Now, all prerequisite projects are built.
+Now, all prerequisite projects are built. Let's clarify something mysterious. 
 
-## ti_rtos_config project output
+## ti_rtos_config project
 
-This project does NOT generate binaries (libs). It merely generate a compiler option file and a, which will be concatenated to the compile command line for the project that depends on ti_rtos.
+This project is only needed if ti-rtos is used. TI distributes ti-rtos components through a framework provided by Eclipse, which is named as RTSC - an acronym for `Real-Time Software Component`.
 
-This 
+http://rtsc.eclipse.org/docs-tip/Main_Page
 
-```
---endian=little -mv7M4 --float_support=vfplib --abi=eabi 
--I"C:/ti/ccsv6/ccs_base" 
--I"C:/ti/tirtos_simplelink_2_13_01_09/packages" 
--I"C:/ti/tirtos_simplelink_2_13_01_09/products/bios_6_42_00_08/packages" 
--I"C:/ti/tirtos_simplelink_2_13_01_09/products/uia_2_00_02_39/packages" 
--I"C:/ti/xdctools_3_31_01_33_core/packages" 
--I"C:/ti/CC3200SDK_1.1.0/cc3200-sdk/ti_rtos/ti_rtos_config/ccs/Default/configPkg/.." 
--IC:/ti/ccsv6/tools/compiler/ti-cgt-arm_5.2.2/include/rts 
--IC:/ti/ccsv6/tools/compiler/ti-cgt-arm_5.2.2/include  
--Dxdc_target_types__="ti/targets/arm/elf/std.h" 
--Dxdc_target_name__=M4 
--Dxdc_cfg__xheader__="\"C:/ti/CC3200SDK_1.1.0/cc3200-sdk/ti_rtos/ti_rtos_config/ccs/Default/configPkg/package/cfg/app_pem4.h\""
-```
+http://rtsc.eclipse.org/docs-tip/Overview_of_RTSC
+
+TI provides a software to `create, test, deploy, install, and use RTSC components`. This software is named `XDCTools`.
+
+TI provides an concise and brief description on how SYS/BIOS, XDCTools, and your applications interacted in compile time.
+
+http://processors.wiki.ti.com/index.php/How_is_SYS/BIOS_related_to_XDCtools_and_RTSC%3F
+
+In short, SYS/BIOS and UIA are distributed as RTSC packages. They are deployed in your development environment by XDCTools. XDCTools also provides some critical APIs to SYS/BIOS. XDCTools also generates compiler options and linker files for the compiler when building your own applications.
+
+This is exactly what ti_rtos_config does. It generates a compiler.opt file and a linker.cmd file used when building projects using ti-rtos.
+
+
+
 
