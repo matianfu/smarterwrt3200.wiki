@@ -30,19 +30,20 @@ Import the following project from SDK folder according to the tutorial:
 * ti_rtos_config
 * wlan_station
 
-The compilation sequence is:
+The config and build sequence is:
 
-1. ti_rtos_config
-2. 
+1. config ti_rtos_config
+2. config & build simplelink
+3. build ti_rtos_config
 
 
-## ti_rtos_config
+## config ti_rtos_config
 
-`project properties -> General -> Main (tab) -> Advanced Settings (group) -> Compiler version.`
+`Properties -> General -> Main (tab) -> Advanced Settings (group) -> Compiler version.`
 
 Change Compiler version to the latest in your CCS installation, for me, it's `TI v5.2.2` instead of `TI v5.1.6`.
 
-`project properties -> General -> RTSC (tab)`
+`Properties -> General -> RTSC (tab)`
 
 Change XDCTools version to the latest.
 
@@ -70,7 +71,17 @@ Using absolute path names works. If you prefer to preserve the original format, 
 
 Now press OK to update the project settings. If you open it again, you will found all entries mentioned above looks fine now. There are no blue circled `i` or yellow triangle `!` on this entry's icons.
 
-Now you can build the `ti_rtos_config` project. The build will be cleanly successful, without any warning or errors. After the build, the yellow `!` mark on project name in project explorer should be cleared.
+## config and build simplelink
+
+In `Properties -> General -> Main (tab)`, change `Compiler version` to appropriate value, as we have done previously.
+
+Build this project. The build should be successful and `clean`. By `clean` we mean no warnings or errors are issued and the yellow `!` mark on project name in project explorer should be cleared.
+
+## build ti_rtos_config
+
+Now build the `ti_rtos_config` project. The build should be successful and clean.
+
+
 
 
 
