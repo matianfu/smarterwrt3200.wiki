@@ -70,3 +70,7 @@ Using absolute path names works. If you prefer to preserve the original format, 
 
 Now press OK to update the project settings. If you open it again, you will found all entries mentioned above looks fine now. There are no blue circled `i` or yellow triangle `!` on this entry's icons.
 
+Now you can build the `ti_rtos_config` project. The build will be cleanly successful, without any warning or errors. After the build, the yellow `!` mark on project name in project explorer should be cleared.
+
+
+
